@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# данные датасета Retailrocket (CC BY-NC-SA 4.0) в репозиторий не добавляем
+data/*.csv
+data/*.zip
+data/*.gz
+
+# результаты и обученные модели — воспроизводятся пайплайном
+artifacts/
+results/
+
+# IDE / OS
+.idea/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Пайплайн: демо-данные",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} scripts/run_pipeline.py --demo",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Пайплайн: data/events.csv",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} scripts/run_pipeline.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Обучение модели",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m recsys.cli train",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Тесты",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m unittest discover -s tests -v",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "HTTP API",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m recsys.cli serve --port 8000",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Сгенерировать демо-данные",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} scripts/make_demo_data.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Отчёт в DOCX",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} scripts/make_report_docx.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}
